@@ -1,0 +1,338 @@
+page 5 (
+    name: Work Detail
+    alias: WORK-DETAIL
+    title: Work Detail
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: true
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+    region work-detail (
+        name: Work Detail Form
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_DETAILS
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+    pageItem P5_DETAIL_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @work-detail
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @work-detail
+            column: DETAIL_ID
+            dataType: number
+        }
+    )
+    pageItem P5_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @work-detail
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @work-detail
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P5_DETAIL_CATEGORY (
+        type: selectList
+        label {
+            label: Category
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Requirement;Requirement,Analysis;Analysis,Implementation;Implementation,Technical Notes;Technical Notes,Configuration;Configuration,Issues Faced;Issues Faced,Resolution;Resolution,Other;Other
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @work-detail
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @work-detail
+            column: DETAIL_CATEGORY
+            dataType: varchar2
+        }
+    )
+    pageItem P5_DETAIL_TITLE (
+        type: textField
+        label {
+            label: Detail Title
+            alignment: right
+        }
+        layout {
+            sequence: 20
+            region: @work-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @work-detail
+            column: DETAIL_TITLE
+            dataType: varchar2
+        }
+    )
+    pageItem P5_DETAIL_DESCRIPTION (
+        type: textarea
+        label {
+            label: Description
+            alignment: right
+        }
+        layout {
+            sequence: 30
+            region: @work-detail
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @work-detail
+            column: DETAIL_DESCRIPTION
+            dataType: clob
+        }
+    )
+    pageItem P5_DISPLAY_ORDER (
+        type: numberField
+        label {
+            label: Display Order
+            alignment: right
+        }
+        layout {
+            sequence: 40
+            region: @work-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @work-detail
+            column: DISPLAY_ORDER
+            dataType: number
+        }
+    )
+    pageItem P5_CREATED_BY (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @work-detail
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: &APP_USER.
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+        source {
+            formRegion: @work-detail
+            column: CREATED_BY
+            dataType: varchar2
+        }
+    )
+    button create (
+        buttonName: CREATE
+        label: Save Work Detail
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5_DETAIL_ID
+        }
+    )
+    button save (
+        buttonName: SAVE
+        label: Save Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5_DETAIL_ID
+        }
+    )
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+            ]
+        }
+        behavior {
+            databaseAction: delete
+            executeValidations: false
+            requiresConfirmation: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+        confirmation {
+            message: Delete this record?
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5_DETAIL_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    process initialize-form (
+        name: Initialize Work Detail Form
+        type: formInitialization
+        formRegion: @work-detail
+        advanced {
+            executionMappingIdentifier: 700000501
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-form (
+        name: Save Work Detail
+        type: formAutoRowProcessing
+        formRegion: @work-detail
+        advanced {
+            executionMappingIdentifier: 700000502
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        advanced {
+            executionMappingIdentifier: 700000503
+        }
+        execution {
+            sequence: 50
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+)

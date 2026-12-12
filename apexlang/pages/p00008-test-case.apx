@@ -1,0 +1,386 @@
+page 8 (
+    name: Test Case
+    alias: TEST-CASE
+    title: Test Case
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: true
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+    region test-case (
+        name: Test Case Form
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_TESTING
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+    pageItem P8_TEST_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @test-case
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @test-case
+            column: TEST_ID
+            dataType: number
+        }
+    )
+    pageItem P8_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @test-case
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @test-case
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P8_TEST_SCENARIO (
+        type: textField
+        label {
+            label: Test Scenario
+            alignment: right
+        }
+        layout {
+            sequence: 10
+            region: @test-case
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @test-case
+            column: TEST_SCENARIO
+            dataType: varchar2
+        }
+    )
+    pageItem P8_TEST_STEPS (
+        type: textarea
+        label {
+            label: Test Steps
+            alignment: right
+        }
+        layout {
+            sequence: 20
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: TEST_STEPS
+            dataType: clob
+        }
+    )
+    pageItem P8_EXPECTED_RESULT (
+        type: textarea
+        label {
+            label: Expected Result
+            alignment: right
+        }
+        layout {
+            sequence: 30
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: EXPECTED_RESULT
+            dataType: clob
+        }
+    )
+    pageItem P8_ACTUAL_RESULT (
+        type: textarea
+        label {
+            label: Actual Result
+            alignment: right
+        }
+        layout {
+            sequence: 40
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: ACTUAL_RESULT
+            dataType: clob
+        }
+    )
+    pageItem P8_TEST_STATUS (
+        type: selectList
+        label {
+            label: Test Status
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Not Run;Not Run,Passed;Passed,Failed;Failed,Blocked;Blocked
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 50
+            region: @test-case
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @test-case
+            column: TEST_STATUS
+            dataType: varchar2
+        }
+    )
+    pageItem P8_TESTED_BY (
+        type: textField
+        label {
+            label: Tested By
+            alignment: right
+        }
+        layout {
+            sequence: 60
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: TESTED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P8_TESTED_ON (
+        type: datePicker
+        label {
+            label: Tested On
+            alignment: right
+        }
+        layout {
+            sequence: 70
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: TESTED_ON
+            dataType: date
+        }
+    )
+    pageItem P8_TEST_NOTES (
+        type: textarea
+        label {
+            label: Test Notes
+            alignment: right
+        }
+        layout {
+            sequence: 80
+            region: @test-case
+            slot: regionBody
+        }
+        source {
+            formRegion: @test-case
+            column: TEST_NOTES
+            dataType: clob
+        }
+    )
+    button create (
+        buttonName: CREATE
+        label: Save Test Case
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P8_TEST_ID
+        }
+    )
+    button save (
+        buttonName: SAVE
+        label: Save Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P8_TEST_ID
+        }
+    )
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+            ]
+        }
+        behavior {
+            databaseAction: delete
+            executeValidations: false
+            requiresConfirmation: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+        confirmation {
+            message: Delete this record?
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P8_TEST_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    process initialize-form (
+        name: Initialize Test Case Form
+        type: formInitialization
+        formRegion: @test-case
+        advanced {
+            executionMappingIdentifier: 700000801
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-form (
+        name: Save Test Case
+        type: formAutoRowProcessing
+        formRegion: @test-case
+        advanced {
+            executionMappingIdentifier: 700000802
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        advanced {
+            executionMappingIdentifier: 700000803
+        }
+        execution {
+            sequence: 50
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+)

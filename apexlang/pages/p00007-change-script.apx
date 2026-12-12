@@ -1,0 +1,452 @@
+page 7 (
+    name: SQL or PL SQL Script
+    alias: CHANGE-SCRIPT
+    title: SQL or PL SQL Script
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: true
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+    region change-script (
+        name: SQL or PL SQL Script Form
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_SCRIPTS
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+    pageItem P7_SCRIPT_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @change-script
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @change-script
+            column: SCRIPT_ID
+            dataType: number
+        }
+    )
+    pageItem P7_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @change-script
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @change-script
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P7_SCRIPT_TITLE (
+        type: textField
+        label {
+            label: Script Title
+            alignment: right
+        }
+        layout {
+            sequence: 10
+            region: @change-script
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-script
+            column: SCRIPT_TITLE
+            dataType: varchar2
+        }
+    )
+    pageItem P7_SCRIPT_TYPE (
+        type: selectList
+        label {
+            label: Script Type
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:CREATE TABLE;CREATE TABLE,ALTER TABLE;ALTER TABLE,CREATE VIEW;CREATE VIEW,CREATE PACKAGE;CREATE PACKAGE,CREATE PROCEDURE;CREATE PROCEDURE,CREATE FUNCTION;CREATE FUNCTION,CREATE TRIGGER;CREATE TRIGGER,INSERT;INSERT,UPDATE;UPDATE,DELETE;DELETE,PL/SQL BLOCK;PL/SQL BLOCK,APEX EXPORT;APEX EXPORT,OTHER;OTHER
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 20
+            region: @change-script
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-script
+            column: SCRIPT_TYPE
+            dataType: varchar2
+        }
+    )
+    pageItem P7_SCRIPT_CONTENT (
+        type: textarea
+        label {
+            label: Script Content (stored only; never executed by this app)
+            alignment: right
+        }
+        layout {
+            sequence: 30
+            region: @change-script
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-script
+            column: SCRIPT_CONTENT
+            dataType: clob
+        }
+    )
+    pageItem P7_ROLLBACK_SCRIPT (
+        type: textarea
+        label {
+            label: Rollback Script
+            alignment: right
+        }
+        layout {
+            sequence: 40
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: ROLLBACK_SCRIPT
+            dataType: clob
+        }
+    )
+    pageItem P7_EXECUTION_ORDER (
+        type: numberField
+        label {
+            label: Execution Order
+            alignment: right
+        }
+        layout {
+            sequence: 50
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: EXECUTION_ORDER
+            dataType: number
+        }
+    )
+    pageItem P7_TARGET_ENVIRONMENT (
+        type: textField
+        label {
+            label: Target Environment
+            alignment: right
+        }
+        layout {
+            sequence: 60
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: TARGET_ENVIRONMENT
+            dataType: varchar2
+        }
+    )
+    pageItem P7_EXECUTION_STATUS (
+        type: selectList
+        label {
+            label: Execution Status
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Not Run;Not Run,Succeeded;Succeeded,Failed;Failed,Skipped;Skipped
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 70
+            region: @change-script
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-script
+            column: EXECUTION_STATUS
+            dataType: varchar2
+        }
+    )
+    pageItem P7_EXECUTED_BY (
+        type: textField
+        label {
+            label: Executed By
+            alignment: right
+        }
+        layout {
+            sequence: 80
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: EXECUTED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P7_EXECUTED_ON (
+        type: datePicker
+        label {
+            label: Executed On
+            alignment: right
+        }
+        layout {
+            sequence: 90
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: EXECUTED_ON
+            dataType: date
+        }
+    )
+    pageItem P7_EXECUTION_NOTES (
+        type: textarea
+        label {
+            label: Execution Notes
+            alignment: right
+        }
+        layout {
+            sequence: 100
+            region: @change-script
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-script
+            column: EXECUTION_NOTES
+            dataType: clob
+        }
+    )
+    pageItem P7_CREATED_BY (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @change-script
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: &APP_USER.
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+        source {
+            formRegion: @change-script
+            column: CREATED_BY
+            dataType: varchar2
+        }
+    )
+    button create (
+        buttonName: CREATE
+        label: Save Script
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P7_SCRIPT_ID
+        }
+    )
+    button save (
+        buttonName: SAVE
+        label: Save Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P7_SCRIPT_ID
+        }
+    )
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+            ]
+        }
+        behavior {
+            databaseAction: delete
+            executeValidations: false
+            requiresConfirmation: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+        confirmation {
+            message: Delete this record?
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P7_SCRIPT_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    process initialize-form (
+        name: Initialize SQL or PL SQL Script Form
+        type: formInitialization
+        formRegion: @change-script
+        advanced {
+            executionMappingIdentifier: 700000701
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-form (
+        name: Save SQL or PL SQL Script
+        type: formAutoRowProcessing
+        formRegion: @change-script
+        advanced {
+            executionMappingIdentifier: 700000702
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        advanced {
+            executionMappingIdentifier: 700000703
+        }
+        execution {
+            sequence: 50
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+)

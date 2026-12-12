@@ -1,0 +1,35 @@
+# Oracle Autonomous Database credentials and wallets
+*.wallet
+*.p12
+*.jks
+cwallet.sso
+ewallet.p12
+tnsnames.ora
+sqlnet.ora
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.out
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code local settings
+.vscode/
+
+# Build and temporary folders
+node_modules/
+dist/
+build/

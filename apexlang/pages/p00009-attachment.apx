@@ -1,0 +1,334 @@
+page 9 (
+    name: Attachment
+    alias: ATTACHMENT
+    title: Attachment
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: true
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+    region attachment (
+        name: Attachment Form
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_ATTACHMENTS
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+    pageItem P9_ATTACHMENT_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @attachment
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @attachment
+            column: ATTACHMENT_ID
+            dataType: number
+        }
+    )
+    pageItem P9_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @attachment
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @attachment
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P9_FILE_SIZE (
+        type: numberField
+        readOnly {
+            type: always
+        }
+        label {
+            label: File Size (bytes)
+            alignment: right
+        }
+        layout {
+            sequence: 10
+            region: @attachment
+            slot: regionBody
+        }
+        source {
+            formRegion: @attachment
+            column: FILE_SIZE
+            dataType: number
+        }
+    )
+    pageItem P9_FILE_CONTENT (
+        type: fileUpload
+        label {
+            label: Select File
+            alignment: right
+        }
+        storage {
+            type: blobCol
+            filenameColumn: FILE_NAME
+            mimeTypeColumn: MIME_TYPE
+        }
+        display {
+            displayDownloadLink: true
+            downloadLinkText: Download current file
+            contentDisposition: attachment
+        }
+        layout {
+            sequence: 20
+            region: @attachment
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @attachment
+            column: FILE_CONTENT
+            dataType: blob
+        }
+    )
+    pageItem P9_UPLOADED_BY (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @attachment
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: &APP_USER.
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+        source {
+            formRegion: @attachment
+            column: UPLOADED_BY
+            dataType: varchar2
+        }
+    )
+    button create (
+        buttonName: CREATE
+        label: Save Attachment
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P9_ATTACHMENT_ID
+        }
+    )
+    button save (
+        buttonName: SAVE
+        label: Save Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P9_ATTACHMENT_ID
+        }
+    )
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+            ]
+        }
+        behavior {
+            databaseAction: delete
+            executeValidations: false
+            requiresConfirmation: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+        confirmation {
+            message: Delete this record?
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P9_ATTACHMENT_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    process initialize-form (
+        name: Initialize Attachment Form
+        type: formInitialization
+        formRegion: @attachment
+        advanced {
+            executionMappingIdentifier: 700000901
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-form (
+        name: Save Attachment
+        type: formAutoRowProcessing
+        formRegion: @attachment
+        advanced {
+            executionMappingIdentifier: 700000902
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        advanced {
+            executionMappingIdentifier: 700000903
+        }
+        execution {
+            sequence: 50
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+    dynamicAction calculate-file-size (
+        name: Calculate File Size
+        execution {
+            sequence: 10
+        }
+        when {
+            event: change
+            selectionType: items
+            items: P9_FILE_CONTENT
+        }
+        action set-file-size (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P9_FILE_SIZE
+            }
+            settings {
+                type: jsExpression
+                jsExpression: apex.item("P9_FILE_CONTENT").node.files[0].size
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+)

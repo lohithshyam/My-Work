@@ -1,0 +1,466 @@
+page 6 (
+    name: Database or APEX Object
+    alias: CHANGED-OBJECT
+    title: Database or APEX Object
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: true
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+    region changed-object (
+        name: Database or APEX Object Form
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_OBJECTS
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+    pageItem P6_OBJECT_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @changed-object
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @changed-object
+            column: OBJECT_ID
+            dataType: number
+        }
+    )
+    pageItem P6_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @changed-object
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+        source {
+            formRegion: @changed-object
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P6_OBJECT_LAYER (
+        type: textField
+        label {
+            label: Object Layer
+            alignment: right
+        }
+        layout {
+            sequence: 10
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: OBJECT_LAYER
+            dataType: varchar2
+        }
+    )
+    pageItem P6_OBJECT_TYPE (
+        type: selectList
+        label {
+            label: Object Type
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Table;Table,Column;Column,View;View,Materialized View;Materialized View,Package;Package,Procedure;Procedure,Function;Function,Trigger;Trigger,Sequence;Sequence,Scheduler Job;Scheduler Job,APEX Page;APEX Page,Page Process;Page Process,Dynamic Action;Dynamic Action,Validation;Validation,LOV;LOV,Interactive Grid;Interactive Grid,Interactive Report;Interactive Report,JavaScript;JavaScript,CSS;CSS,HTML;HTML,REST API;REST API,Jasper Report;Jasper Report,Other;Other
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 20
+            region: @changed-object
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @changed-object
+            column: OBJECT_TYPE
+            dataType: varchar2
+        }
+    )
+    pageItem P6_OBJECT_NAME (
+        type: textField
+        label {
+            label: Object Name
+            alignment: right
+        }
+        layout {
+            sequence: 30
+            region: @changed-object
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @changed-object
+            column: OBJECT_NAME
+            dataType: varchar2
+        }
+    )
+    pageItem P6_APPLICATION_ID (
+        type: numberField
+        label {
+            label: APEX Application ID
+            alignment: right
+        }
+        layout {
+            sequence: 40
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: APPLICATION_ID
+            dataType: number
+        }
+    )
+    pageItem P6_PAGE_ID (
+        type: numberField
+        label {
+            label: APEX Page ID
+            alignment: right
+        }
+        layout {
+            sequence: 50
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: PAGE_ID
+            dataType: number
+        }
+    )
+    pageItem P6_COMPONENT_NAME (
+        type: textField
+        label {
+            label: Component Name
+            alignment: right
+        }
+        layout {
+            sequence: 60
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: COMPONENT_NAME
+            dataType: varchar2
+        }
+    )
+    pageItem P6_CHANGE_ACTION (
+        type: selectList
+        label {
+            label: Change Action
+            alignment: right
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Create;Create,Modify;Modify,Delete;Delete,Review;Review,Other;Other
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 70
+            region: @changed-object
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @changed-object
+            column: CHANGE_ACTION
+            dataType: varchar2
+        }
+    )
+    pageItem P6_CHANGE_DESCRIPTION (
+        type: textarea
+        label {
+            label: Change Description
+            alignment: right
+        }
+        layout {
+            sequence: 80
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: CHANGE_DESCRIPTION
+            dataType: clob
+        }
+    )
+    pageItem P6_BEFORE_CODE (
+        type: textarea
+        label {
+            label: Before Code
+            alignment: right
+        }
+        layout {
+            sequence: 90
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: BEFORE_CODE
+            dataType: clob
+        }
+    )
+    pageItem P6_AFTER_CODE (
+        type: textarea
+        label {
+            label: After Code
+            alignment: right
+        }
+        layout {
+            sequence: 100
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: AFTER_CODE
+            dataType: clob
+        }
+    )
+    pageItem P6_SOURCE_FILE (
+        type: textField
+        label {
+            label: Source File
+            alignment: right
+        }
+        layout {
+            sequence: 110
+            region: @changed-object
+            slot: regionBody
+        }
+        source {
+            formRegion: @changed-object
+            column: SOURCE_FILE
+            dataType: varchar2
+        }
+    )
+    pageItem P6_CREATED_BY (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @changed-object
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: &APP_USER.
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+        source {
+            formRegion: @changed-object
+            column: CREATED_BY
+            dataType: varchar2
+        }
+    )
+    button create (
+        buttonName: CREATE
+        label: Save Object
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P6_OBJECT_ID
+        }
+    )
+    button save (
+        buttonName: SAVE
+        label: Save Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P6_OBJECT_ID
+        }
+    )
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+            ]
+        }
+        behavior {
+            databaseAction: delete
+            executeValidations: false
+            requiresConfirmation: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+        confirmation {
+            message: Delete this record?
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P6_OBJECT_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    process initialize-form (
+        name: Initialize Database or APEX Object Form
+        type: formInitialization
+        formRegion: @changed-object
+        advanced {
+            executionMappingIdentifier: 700000601
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-form (
+        name: Save Database or APEX Object
+        type: formAutoRowProcessing
+        formRegion: @changed-object
+        advanced {
+            executionMappingIdentifier: 700000602
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        advanced {
+            executionMappingIdentifier: 700000603
+        }
+        execution {
+            sequence: 50
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+)

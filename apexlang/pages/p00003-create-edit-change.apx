@@ -1,0 +1,404 @@
+page 3 (
+    name: Create or Edit Change
+    alias: CREATE-EDIT-CHANGE
+    title: Create or Edit Change
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region form-actions (
+        name: Change Actions
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )    region change-header (
+        name: Change Header
+        type: form
+        source {
+            location: localDatabase
+            tableName: MW_CHANGE_HDR
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+            ]
+        }
+    )
+    pageItem P3_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @change-header
+            slot: regionBody
+        }
+        layout {
+            sequence: 5
+            region: @change-header
+            slot: regionBody
+        }
+        layout {
+            sequence: 5
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P3_CHANGE_REF (
+        type: displayOnly
+        label {
+            label: Change Reference
+        }
+        layout {
+            sequence: 5
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: CHANGE_REF
+            dataType: varchar2
+        }
+    )
+    pageItem P3_CHANGE_TITLE (
+        type: textField
+        label {
+            label: Change Title
+        }
+        layout {
+            sequence: 10
+            region: @change-header
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-header
+            column: CHANGE_TITLE
+            dataType: varchar2
+        }
+    )
+    pageItem P3_CHANGE_TYPE (
+        type: selectList
+        label {
+            label: Change Type
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Enhancement;Enhancement,Bug Fix;Bug Fix,Feedback;Feedback,Development;Development,Other;Other
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 20
+            region: @change-header
+            slot: regionBody
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @change-header
+            column: CHANGE_TYPE
+            dataType: varchar2
+        }
+    )
+    pageItem P3_MODULE_NAME (
+        type: textField
+        label {
+            label: Module
+        }
+        layout {
+            sequence: 30
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: MODULE_NAME
+            dataType: varchar2
+        }
+    )
+    pageItem P3_DESCRIPTION (
+        type: textarea
+        label {
+            label: Description
+        }
+        layout {
+            sequence: 40
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: DESCRIPTION
+            dataType: clob
+        }
+    )
+    pageItem P3_BUSINESS_REQUIREMENT (
+        type: textarea
+        label {
+            label: Business Requirement
+        }
+        layout {
+            sequence: 50
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: BUSINESS_REQUIREMENT
+            dataType: clob
+        }
+    )
+    pageItem P3_IMPLEMENTATION_SUMMARY (
+        type: textarea
+        label {
+            label: Implementation Summary
+        }
+        layout {
+            sequence: 60
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: IMPLEMENTATION_SUMMARY
+            dataType: clob
+        }
+    )
+    pageItem P3_EXPECTED_RESULT (
+        type: textarea
+        label {
+            label: Expected Result
+        }
+        layout {
+            sequence: 70
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: EXPECTED_RESULT
+            dataType: clob
+        }
+    )
+    pageItem P3_CHANGE_STATUS (
+        type: selectList
+        label {
+            label: Status
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Open;Open,In Progress;In Progress,On Hold;On Hold,Completed;Completed,Cancelled;Cancelled
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 80
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: CHANGE_STATUS
+            dataType: varchar2
+        }
+    )
+    pageItem P3_PRIORITY (
+        type: selectList
+        label {
+            label: Priority
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Low;Low,Medium;Medium,High;High,Critical;Critical
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 90
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: PRIORITY
+            dataType: varchar2
+        }
+    )
+    pageItem P3_REQUESTED_BY (
+        type: textField
+        label {
+            label: Requested By
+        }
+        layout {
+            sequence: 100
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: REQUESTED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P3_ASSIGNED_TO (
+        type: textField
+        label {
+            label: Assigned To
+        }
+        layout {
+            sequence: 110
+            region: @change-header
+            slot: regionBody
+        }
+        source {
+            formRegion: @change-header
+            column: ASSIGNED_TO
+            dataType: varchar2
+        }
+    )
+    button save-create (
+        buttonName: SAVE_CREATE
+        label: Save Change
+        layout {
+            sequence: 10
+            region: @form-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: insert
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P3_CHANGE_ID
+        }
+    )
+    button save-update (
+        buttonName: SAVE_UPDATE
+        label: Save Changes
+        layout {
+            sequence: 20
+            region: @form-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            databaseAction: update
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_CHANGE_ID
+        }
+    )
+    button open-details (
+        buttonName: OPEN_DETAILS
+        label: Open Change Details
+        layout {
+            sequence: 30
+            region: @form-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 4
+                items: {
+                    P4_CHANGE_ID: &P3_CHANGE_ID.
+                }
+                clearCache: 4
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_CHANGE_ID
+        }
+    )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 40
+            region: @form-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 2
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+    process initialize-change (
+        name: Initialize Change Form
+        type: formInitialization
+        formRegion: @change-header
+        advanced {
+            executionMappingIdentifier: 700000301
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    process save-change (
+        name: Save Change
+        type: formAutoRowProcessing
+        formRegion: @change-header
+        advanced {
+            executionMappingIdentifier: 700000302
+        }
+        execution {
+            sequence: 10
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+)
+

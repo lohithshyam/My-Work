@@ -1,0 +1,14 @@
+authorization mw-authenticated (
+    name: Authenticated Tracker User
+    type: plSqlFunctionBody
+    advanced {
+        evaluationType: always
+    }
+    settings {
+        plsqlFunctionBody:
+            ```plsql
+            return apex_authentication.is_authenticated;
+            ```
+    }
+)
+

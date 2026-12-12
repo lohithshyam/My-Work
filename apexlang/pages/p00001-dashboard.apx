@@ -1,0 +1,201 @@
+page 1 (
+    name: Dashboard
+    alias: DASHBOARD
+    title: MY WORK – Development Change Tracker
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    region gold-accent (
+        name: Gold Accent
+        type: staticContent
+        source {
+            htmlCode: <style>:root{--ut-palette-primary:#C9913A}.t-Cards-item{border-top:3px solid #C9913A}</style>
+        }
+        layout {
+            sequence: 1
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+    region quick-actions (
+        name: Quick Actions
+        type: staticContent
+        layout {
+            sequence: 5
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )    region kpis (
+        name: Change Summary
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select 'Total Changes' title, to_char(total_changes) body from MW_CHANGE_DASHBOARD_V
+                union all
+                select 'Open Changes', to_char(open_changes) from MW_CHANGE_DASHBOARD_V
+                union all
+                select 'In Progress', to_char(in_progress_changes) from MW_CHANGE_DASHBOARD_V
+                union all
+                select 'Completed', to_char(completed_changes) from MW_CHANGE_DASHBOARD_V
+                union all
+                select 'Pending Testing', to_char(count(*))
+                  from MW_CHANGE_HDR h
+                 where not exists (select 1 from MW_CHANGE_TESTING t where t.CHANGE_ID = h.CHANGE_ID and t.TEST_STATUS = 'Passed')
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        title {
+            column: TITLE
+        }
+        body {
+            column: BODY
+        }
+        iconAndBadge {
+            iconSource: initials
+            iconColumn: TITLE
+        }
+    )
+    region changes-by-type (
+        name: Changes by Type
+        type: chart
+        chart {
+            type: pie
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        value {
+            format: decimal
+            decimalPlaces: 0
+        }
+        series series (
+            name: Changes by Type
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select CHANGE_TYPE, count(*) VALUE
+                      from MW_CHANGE_HDR
+                     group by CHANGE_TYPE
+                     order by 2 desc
+                    ```
+            }
+            columnMapping {
+                label: CHANGE_TYPE
+                value: VALUE
+            }
+        )
+    )
+    region changes-by-status (
+        name: Changes by Status
+        type: chart
+        chart {
+            type: bar
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        series series (
+            name: Changes by Status
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select CHANGE_STATUS, count(*) VALUE
+                      from MW_CHANGE_HDR
+                     group by CHANGE_STATUS
+                     order by 2 desc
+                    ```
+            }
+            columnMapping {
+                label: CHANGE_STATUS
+                value: VALUE
+            }
+        )
+        axis x (
+            name: x
+        )
+        axis y (
+            name: y
+        )
+    )
+    region recent-changes (
+        name: Recent Changes
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select CHANGE_ID, CHANGE_REF, CHANGE_TITLE, CHANGE_TYPE, MODULE_NAME, PRIORITY,
+                       CHANGE_STATUS, CREATED_BY, CREATED_ON, COMPLETED_ON
+                  from MW_CHANGE_HDR
+                 order by CREATED_ON desc
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 4
+                items: {
+                    P4_CHANGE_ID: \#CHANGE_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+    )
+    button create-change (
+        buttonName: CREATE_CHANGE
+        label: Create Change
+        layout {
+            sequence: 10
+            region: @quick-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+                clearCache: 3
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+)

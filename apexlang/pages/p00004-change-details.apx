@@ -1,0 +1,772 @@
+page 4 (
+    name: Change Details
+    alias: CHANGE-DETAILS
+    title: Change Details
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @mw-authenticated
+    }
+    region overview (
+        name: Overview
+        type: form
+        source {
+            location: localDatabase
+            type: tableView
+            tableName: MW_CHANGE_HDR
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        edit {
+            enabled: false
+        }
+    )
+    region overview-actions (
+        name: Overview Actions
+        type: staticContent
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )    pageItem P4_CHANGE_ID (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @overview
+            slot: regionBody
+        }
+        layout {
+            sequence: 5
+            region: @overview
+            slot: regionBody
+        }
+        layout {
+            sequence: 5
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CHANGE_ID
+            dataType: number
+        }
+    )
+    pageItem P4_CHANGE_REF (
+        type: displayOnly
+        label {
+            label: Change Reference
+        }
+        layout {
+            sequence: 10
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CHANGE_REF
+            dataType: varchar2
+        }
+    )
+    pageItem P4_CHANGE_TITLE (
+        type: displayOnly
+        label {
+            label: Change Title
+        }
+        layout {
+            sequence: 20
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CHANGE_TITLE
+            dataType: varchar2
+        }
+    )
+    pageItem P4_CHANGE_TYPE (
+        type: displayOnly
+        label {
+            label: Change Type
+        }
+        layout {
+            sequence: 30
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CHANGE_TYPE
+            dataType: varchar2
+        }
+    )
+    pageItem P4_MODULE_NAME (
+        type: displayOnly
+        label {
+            label: Module
+        }
+        layout {
+            sequence: 40
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: MODULE_NAME
+            dataType: varchar2
+        }
+    )
+    pageItem P4_DESCRIPTION (
+        type: displayOnly
+        label {
+            label: Description
+        }
+        layout {
+            sequence: 50
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: DESCRIPTION
+            dataType: clob
+        }
+    )
+    pageItem P4_BUSINESS_REQUIREMENT (
+        type: displayOnly
+        label {
+            label: Business Requirement
+        }
+        layout {
+            sequence: 60
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: BUSINESS_REQUIREMENT
+            dataType: clob
+        }
+    )
+    pageItem P4_IMPLEMENTATION_SUMMARY (
+        type: displayOnly
+        label {
+            label: Implementation Summary
+        }
+        layout {
+            sequence: 70
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: IMPLEMENTATION_SUMMARY
+            dataType: clob
+        }
+    )
+    pageItem P4_EXPECTED_RESULT (
+        type: displayOnly
+        label {
+            label: Expected Result
+        }
+        layout {
+            sequence: 80
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: EXPECTED_RESULT
+            dataType: clob
+        }
+    )
+    pageItem P4_CHANGE_STATUS (
+        type: displayOnly
+        label {
+            label: Status
+        }
+        layout {
+            sequence: 90
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CHANGE_STATUS
+            dataType: varchar2
+        }
+    )
+    pageItem P4_PRIORITY (
+        type: displayOnly
+        label {
+            label: Priority
+        }
+        layout {
+            sequence: 100
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: PRIORITY
+            dataType: varchar2
+        }
+    )
+    pageItem P4_CREATED_BY (
+        type: displayOnly
+        label {
+            label: Created By
+        }
+        layout {
+            sequence: 110
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CREATED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P4_CREATED_ON (
+        type: displayOnly
+        label {
+            label: Created On
+        }
+        layout {
+            sequence: 120
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: CREATED_ON
+            dataType: timestampWithTimeZone
+        }
+    )
+    pageItem P4_UPDATED_BY (
+        type: displayOnly
+        label {
+            label: Updated By
+        }
+        layout {
+            sequence: 130
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: UPDATED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P4_UPDATED_ON (
+        type: displayOnly
+        label {
+            label: Updated On
+        }
+        layout {
+            sequence: 140
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: UPDATED_ON
+            dataType: timestampWithTimeZone
+        }
+    )
+    pageItem P4_REQUESTED_BY (
+        type: displayOnly
+        label {
+            label: Requested By
+        }
+        layout {
+            sequence: 150
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: REQUESTED_BY
+            dataType: varchar2
+        }
+    )
+    pageItem P4_ASSIGNED_TO (
+        type: displayOnly
+        label {
+            label: Assigned To
+        }
+        layout {
+            sequence: 160
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: ASSIGNED_TO
+            dataType: varchar2
+        }
+    )
+    pageItem P4_COMPLETED_ON (
+        type: displayOnly
+        label {
+            label: Completed On
+        }
+        layout {
+            sequence: 170
+            region: @overview
+            slot: regionBody
+        }
+        source {
+            formRegion: @overview
+            column: COMPLETED_ON
+            dataType: date
+        }
+    )
+    button edit-overview (
+        buttonName: EDIT_OVERVIEW
+        label: Edit Overview
+        layout {
+            sequence: 10
+            region: @overview-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+                items: {
+                    P3_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 3
+            }
+        }
+    )
+    region work-details (
+        name: Work Details
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select DETAIL_ID, CHANGE_ID, DETAIL_CATEGORY, DETAIL_TITLE, dbms_lob.substr(DETAIL_DESCRIPTION, 4000, 1) DETAIL_DESCRIPTION, DISPLAY_ORDER, CREATED_BY, CREATED_ON from MW_CHANGE_DETAILS where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5
+                items: {
+                    P5_CHANGE_ID: \#CHANGE_ID#\
+                    P5_DETAIL_ID: \#DETAIL_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000001
+        }
+    )
+    button add-work-detail (
+        buttonName: ADD_WORK_DETAIL
+        label: Add Work Detail
+        layout {
+            sequence: 10
+            region: @work-details
+            slot: aboveBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5
+                items: {
+                    P5_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 5
+            }
+        }
+    )
+    region changed-objects (
+        name: Database and APEX Objects
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select OBJECT_ID, CHANGE_ID, OBJECT_LAYER, OBJECT_TYPE, OBJECT_NAME, APPLICATION_ID, PAGE_ID, COMPONENT_NAME, CHANGE_ACTION, dbms_lob.substr(CHANGE_DESCRIPTION, 4000, 1) CHANGE_DESCRIPTION, SOURCE_FILE, CREATED_BY, CREATED_ON from MW_CHANGE_OBJECTS where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 6
+                items: {
+                    P6_CHANGE_ID: \#CHANGE_ID#\
+                    P6_OBJECT_ID: \#OBJECT_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000002
+        }
+    )
+    button add-object (
+        buttonName: ADD_OBJECT
+        label: Add Database or APEX Object
+        layout {
+            sequence: 10
+            region: @changed-objects
+            slot: aboveBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 6
+                items: {
+                    P6_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 6
+            }
+        }
+    )
+    region scripts (
+        name: SQL and PL/SQL Scripts
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select SCRIPT_ID, CHANGE_ID, SCRIPT_TITLE, SCRIPT_TYPE, EXECUTION_ORDER, TARGET_ENVIRONMENT, EXECUTION_STATUS, EXECUTED_BY, EXECUTED_ON, CREATED_BY, CREATED_ON from MW_CHANGE_SCRIPTS where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 7
+                items: {
+                    P7_CHANGE_ID: \#CHANGE_ID#\
+                    P7_SCRIPT_ID: \#SCRIPT_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000003
+        }
+    )
+    button add-script (
+        buttonName: ADD_SCRIPT
+        label: Add SQL or PL/SQL Script
+        layout {
+            sequence: 10
+            region: @scripts
+            slot: aboveBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 7
+                items: {
+                    P7_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 7
+            }
+        }
+    )
+    region testing (
+        name: Testing
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select TEST_ID, CHANGE_ID, TEST_SCENARIO, TEST_STATUS, TESTED_BY, TESTED_ON, dbms_lob.substr(EXPECTED_RESULT, 4000, 1) EXPECTED_RESULT, dbms_lob.substr(ACTUAL_RESULT, 4000, 1) ACTUAL_RESULT from MW_CHANGE_TESTING where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 50
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 8
+                items: {
+                    P8_CHANGE_ID: \#CHANGE_ID#\
+                    P8_TEST_ID: \#TEST_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000004
+        }
+    )
+    button add-test (
+        buttonName: ADD_TEST
+        label: Add Test Case
+        layout {
+            sequence: 10
+            region: @testing
+            slot: aboveBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 8
+                items: {
+                    P8_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 8
+            }
+        }
+    )
+    region attachments (
+        name: Attachments
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ATTACHMENT_ID, CHANGE_ID, FILE_NAME, MIME_TYPE, FILE_SIZE, UPLOADED_BY, UPLOADED_ON from MW_CHANGE_ATTACHMENTS where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 60
+            slot: body
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 9
+                items: {
+                    P9_CHANGE_ID: \#CHANGE_ID#\
+                    P9_ATTACHMENT_ID: \#ATTACHMENT_ID#\
+                }
+                action: resetPagination
+            }
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000005
+        }
+    )
+    button add-attachment (
+        buttonName: ADD_ATTACHMENT
+        label: Upload Attachment
+        layout {
+            sequence: 10
+            region: @attachments
+            slot: aboveBox
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 9
+                items: {
+                    P9_CHANGE_ID: &P4_CHANGE_ID.
+                }
+                clearCache: 9
+            }
+        }
+    )
+    region activity-history (
+        name: Activity History
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select HISTORY_ID, CHANGE_ID, ACTION_TYPE, dbms_lob.substr(ACTIVITY_DETAILS, 4000, 1) ACTIVITY_DETAILS, OLD_STATUS, NEW_STATUS, CHANGED_BY, CHANGED_ON from MW_CHANGE_HISTORY where CHANGE_ID = :P4_CHANGE_ID
+                ```
+        }
+        layout {
+            sequence: 70
+            slot: body
+        }
+        advanced {
+            savedReportMappingIdentifier: 82000006
+        }
+    )
+    process initialize-change-details (
+        name: Load Change Details
+        type: formInitialization
+        formRegion: @overview
+        advanced {
+            executionMappingIdentifier: 700000401
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        security {
+            authorizationScheme: @mw-authenticated
+        }
+    )
+    dynamicAction refresh-work-details (
+        name: Refresh Work Details After Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @work-details
+        }
+        action refresh-work-details-report (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @work-details
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    dynamicAction refresh-changed-objects (
+        name: Refresh Changed Objects After Dialog
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @changed-objects
+        }
+        action refresh-changed-objects-report (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @changed-objects
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    dynamicAction refresh-scripts (
+        name: Refresh Scripts After Dialog
+        execution {
+            sequence: 30
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @scripts
+        }
+        action refresh-scripts-report (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @scripts
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    dynamicAction refresh-testing (
+        name: Refresh Testing After Dialog
+        execution {
+            sequence: 40
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @testing
+        }
+        action refresh-testing-report (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @testing
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+    dynamicAction refresh-attachments (
+        name: Refresh Attachments After Dialog
+        execution {
+            sequence: 50
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @attachments
+        }
+        action refresh-attachments-report (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @attachments
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+)
+

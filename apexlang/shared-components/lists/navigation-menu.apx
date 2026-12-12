@@ -1,0 +1,31 @@
+list navigation-menu (
+    name: Navigation Menu
+    entry home (
+        label: Dashboard
+        icon {
+            imageIconCssClasses: fa-home
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+    entry changes (
+        label: Change Register
+        icon {
+            imageIconCssClasses: fa-list
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+    )
+)
